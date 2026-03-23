@@ -2,10 +2,10 @@
   "name": "handy-link",
   "version": "1.0.0",
   "description": "Connecting Trusted Hands to Every Home",
-  "main": "server.js",
+  "main": "server/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

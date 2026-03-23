@@ -21,6 +21,7 @@ body {
     background: #f1f5f9;
     color: var(--dark);
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 header {
@@ -103,6 +104,8 @@ main {
     font-weight: 950;
     line-height: 1.1;
     margin-bottom: 2rem;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
 .hero-content p {
@@ -521,4 +524,504 @@ main {
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     background: white;
+}
+
+/* Artisan Dashboard */
+.artisan-dashboard {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.profile-brief {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 600;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #cbd5e1;
+    border-radius: 26px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    bottom: 3px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.switch input:checked + .slider {
+    background: #10b981;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(24px);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.stat-card .number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-top: 0.5rem;
+}
+
+.stat-card .number i {
+    color: var(--accent);
+    font-size: 1.2rem;
+}
+
+.guarantor-section {
+    margin-top: 1rem;
+}
+
+.guarantor-section h3 {
+    margin-bottom: 1rem;
+}
+
+.guarantor-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    padding: 1.2rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+
+.guarantor-card i {
+    color: #10b981;
+    font-size: 1.4rem;
+}
+
+.guarantor-card p {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Footer */
+footer {
+    background: var(--dark);
+    color: #cbd5e1;
+    padding: 3rem 5% 0;
+    margin-top: 4rem;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.footer-logo i {
+    color: var(--primary);
+}
+
+.footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    max-width: 350px;
+}
+
+.footer-links h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.footer-links a {
+    display: block;
+    color: #94a3b8;
+    text-decoration: none;
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* ===== Responsive — Tablet (max 768px) ===== */
+@media (max-width: 768px) {
+    /* Navigation */
+    header {
+        padding: 0.8rem 4%;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 0.3rem;
+    }
+
+    .nav-links button {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    /* Main */
+    main {
+        padding: 1.5rem 4%;
+    }
+
+    /* Landing Hero */
+    .landing-hero {
+        flex-direction: column;
+        padding: 3rem 0;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-btns {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 0.85rem 2rem;
+        font-size: 1rem;
+    }
+
+    .hero-image {
+        font-size: 8rem;
+    }
+
+    /* Features */
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .feat {
+        padding: 2rem;
+    }
+
+    /* Explore */
+    .search-bar {
+        max-width: 100%;
+    }
+
+    .categories {
+        gap: 1rem;
+    }
+
+    .category-card {
+        width: 100px;
+        padding: 1.2rem;
+    }
+
+    #mock-map {
+        height: 200px;
+    }
+
+    .grid-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* Auth */
+    .auth-card {
+        padding: 2rem;
+        max-width: 100%;
+        border-radius: 16px;
+    }
+
+    .auth-page {
+        min-height: 60vh;
+        padding: 1rem 0;
+    }
+
+    /* Artisan Dashboard */
+    .status-panel {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    .profile-brief {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    /* Modal */
+    .modal {
+        width: 95%;
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .pin-display {
+        font-size: 2.2rem;
+        letter-spacing: 0.3rem;
+    }
+
+    /* SOS */
+    .sos-btn {
+        bottom: 1.2rem;
+        right: 1.2rem;
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    footer {
+        padding: 2.5rem 4% 0;
+        margin-top: 3rem;
+    }
+}
+
+/* ===== Responsive — Small Phone (max 480px) ===== */
+@media (max-width: 480px) {
+    /* Navigation */
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .nav-links button {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.78rem;
+    }
+
+    .outline-btn {
+        margin-left: 0 !important;
+    }
+
+    /* Landing */
+    .hero-content h1 {
+        font-size: 1.9rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-image {
+        font-size: 5rem;
+    }
+
+    .feat {
+        padding: 1.5rem;
+    }
+
+    .feat i {
+        font-size: 2rem;
+    }
+
+    .feat h3 {
+        font-size: 1rem;
+    }
+
+    /* Explore */
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .search-bar input {
+        padding: 0 1rem;
+        font-size: 0.9rem;
+    }
+
+    .category-card {
+        width: 85px;
+        padding: 1rem;
+        font-size: 0.8rem;
+    }
+
+    .category-card i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .artisan-card {
+        padding: 1.2rem;
+    }
+
+    .card-avatar {
+        width: 42px;
+        height: 42px;
+        font-size: 0.85rem;
+    }
+
+    /* Auth */
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .auth-card h2 {
+        font-size: 1.3rem;
+    }
+
+    .auth-box input,
+    .auth-box select {
+        padding: 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    .role-selector {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+
+    /* Dashboard */
+    .avatar {
+        width: 45px;
+        height: 45px;
+        font-size: 0.95rem;
+    }
+
+    .stat-card .number {
+        font-size: 1.6rem;
+    }
+
+    .guarantor-card {
+        padding: 1rem;
+    }
+
+    /* Modal */
+    .modal {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .pin-display {
+        font-size: 1.8rem;
+        letter-spacing: 0.2rem;
+        padding: 0.8rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 2rem 4% 0;
+        margin-top: 2rem;
+    }
+
+    .footer-logo {
+        font-size: 1.2rem;
+    }
+
+    .footer-brand p {
+        font-size: 0.85rem;
+    }
+
+    .footer-bottom {
+        font-size: 0.78rem;
+    }
 }

@@ -1,6 +1,34 @@
 // Views
 const views = ['landing', 'explore', 'login', 'signup', 'artisan'];
 
+// --- Mock Data (fallback for static GitHub Pages deployment) ---
+const MOCK_ARTISANS = [
+    { 
+        id: 1, 
+        name: "Abiola Johnson", 
+        category: "Carpenter", 
+        rating: 4.8, 
+        verified: true, 
+        online: true, 
+        lat: 6.5244, 
+        lng: 3.3792,
+        guarantors: ["Verified", "Verified"],
+        portfolio: ["Project A", "Project B"]
+    },
+    { 
+        id: 2, 
+        name: "Musa Kareem", 
+        category: "Plumber", 
+        rating: 4.5, 
+        verified: true, 
+        online: true, 
+        lat: 6.5355, 
+        lng: 3.3681,
+        guarantors: ["Verified", "Verified"],
+        portfolio: ["Piping Work"]
+    }
+];
+
 // --- View Router ---
 function showView(viewName) {
     views.forEach(v => {
@@ -51,10 +79,12 @@ document.addEventListener('change', (e) => {
 async function fetchArtisans() {
     try {
         const response = await fetch('/api/artisans');
+        if (!response.ok) throw new Error('API unavailable');
         const artisans = await response.json();
         renderArtisans(artisans);
     } catch (error) {
-        console.error("Error fetching artisans:", error);
+        console.warn("API unavailable, using mock data:", error.message);
+        renderArtisans(MOCK_ARTISANS.filter(a => a.online));
     }
 }
 
@@ -87,10 +117,13 @@ async function bookArtisan(artisanId, artisanName) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ artisanId, clientId: 'user123', task: 'General Repair' })
         });
+        if (!response.ok) throw new Error('API unavailable');
         const job = await response.json();
         showBookingSuccess(job, artisanName);
     } catch (error) {
-        console.error("Error booking artisan:", error);
+        console.warn("API unavailable, using mock booking:", error.message);
+        const mockJob = { id: Date.now(), artisanId, pin: Math.floor(1000 + Math.random() * 9000).toString(), status: 'booked' };
+        showBookingSuccess(mockJob, artisanName);
     }
 }
 
