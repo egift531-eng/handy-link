@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandyLink | Trusted Hands for Every Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo" onclick="showView('landing')">
+                <i class="fas fa-handshake"></i>
+                <span>HandyLink</span>
+            </div>
+            <div class="nav-links" id="main-nav">
+                <button onclick="showView('landing')">Home</button>
+                <button onclick="showView('explore')">Find Artisans</button>
+                <button id="nav-signin" class="outline-btn" onclick="showView('login')">Sign In</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home / Landing View -->
+        <section id="landing-view" class="view">
+            <div class="landing-hero">
+                <div class="hero-content">
+                    <h1>HandyLink: <span>Trusted Hands</span> at Your Door.</h1>
+                    <p>The safest way to find verified carpenters, plumbers, and more in your neighborhood.</p>
+                    <div class="hero-btns">
+                        <button class="primary-btn" onclick="showView('explore')">Find an Artisan</button>
+                        <button class="secondary-btn" onclick="showView('signup')">Join as Artisan</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-house-chimney-window"></i>
+                </div>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feat">
+                    <i class="fas fa-shield-halved"></i>
+                    <h3>Verified KYC</h3>
+                    <p>Every artisan and client is identity-verified.</p>
+                </div>
+                <div class="feat">
+                    <i class="fas fa-location-crosshairs"></i>
+                    <h3>Nearby Proximity</h3>
+                    <p>Get matched with the closest available hands.</p>
+                </div>
+                <div class="feat">
+                    <i class="fas fa-key"></i>
+                    <h3>Safe-Start PIN</h3>
+                    <p>Two-way trust using unique job security codes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore View (Nearby Artisans) -->
+        <section id="explore-view" class="view hidden">
+            <div class="hero">
+                <h1>Find Verified <span>Nearby.</span></h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Service needed? (e.g. Plumber)">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="categories">
+                <div class="category-card" data-category="Carpenter">
+                    <i class="fas fa-hammer"></i>
+                    <span>Carpentry</span>
+                </div>
+                <div class="category-card" data-category="Plumber">
+                    <i class="fas fa-faucet"></i>
+                    <span>Plumbing</span>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div id="mock-map">
+                    <p>Discovering artisans near your location...</p>
+                </div>
+            </div>
+
+            <div id="artisan-list" class="grid-list"></div>
+        </section>
+
+        <!-- Login View -->
+        <section id="login-view" class="view hidden auth-page">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <div class="auth-box">
+                    <input type="email" id="login-email" placeholder="Email Address">
+                    <input type="password" placeholder="Password">
+                    <button class="booking-btn" onclick="handleLogin()">Login</button>
+                    <p class="auth-footer">New here? <a onclick="showView('signup')">Sign up</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup View -->
+        <section id="signup-view" class="view hidden auth-page">
+            <div class="auth-card">
+                <h2>Join HandyLink</h2>
+                <div class="auth-box">
+                    <div class="role-selector">
+                        <label><input type="radio" name="role" value="client" checked> Client</label>
+                        <label><input type="radio" name="role" value="artisan"> Artisan</label>
+                    </div>
+                    <input type="text" placeholder="Full Name">
+                    <input type="email" placeholder="Email Address">
+                    <div id="artisan-fields-signup" class="hidden">
+                        <select id="signup-category-select">
+                            <option value="">Select Category</option>
+                            <option value="Carpenter">Carpenter</option>
+                            <option value="Plumber">Plumber</option>
+                        </select>
+                    </div>
+                    <div class="kyc-section">
+                        <p>KYC Verification Required</p>
+                        <input type="text" placeholder="Residential Address">
+                        <input type="text" placeholder="ID Number">
+                    </div>
+                    <button class="booking-btn" onclick="handleSignup()">Create Account</button>
+                    <p class="auth-footer">Have an account? <a onclick="showView('login')">Sign in</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Artisan Dashboard View -->
+        <section id="artisan-view" class="view hidden">
+            <!-- existing artisan dashboard content -->
+        </section>
+    </main>
+            <div class="artisan-dashboard">
+                <div class="status-panel">
+                    <div class="profile-brief">
+                        <div class="avatar">AJ</div>
+                        <div>
+                            <h3>Abiola Johnson</h3>
+                            <p>Professional Carpenter</p>
+                        </div>
+                    </div>
+                    <div class="toggle-container">
+                        <span>Go Online</span>
+                        <label class="switch">
+                            <input type="checkbox" id="online-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Jobs Done</h4>
+                        <p class="number">24</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Rating</h4>
+                        <p class="number">4.8 <i class="fas fa-star"></i></p>
+                    </div>
+                </div>
+
+                <div class="guarantor-section">
+                    <h3>Guarantor Loop</h3>
+                    <div class="guarantor-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Mr. Sunday Egbe</strong>
+                            <p>Verified Guarantor 1</p>
+                        </div>
+                    </div>
+                    <div class="guarantor-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Mrs. Fadeke Ade</strong>
+                            <p>Verified Guarantor 2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Safety Floating Button -->
+    <div id="sos-btn" class="sos-btn">
+        <i class="fas fa-shield-alt"></i>
+        <span>SOS</span>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="modal-container" class="modal-container hidden">
+        <div class="modal">
+            <button class="close-modal">&times;</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
